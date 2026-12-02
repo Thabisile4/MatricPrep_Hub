@@ -8,38 +8,46 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <nav class="navbar">
+  <!-- Navbar -->
+  <header class="navbar">
     <div class="logo">🎓 MatricPrep Hub</div>
-    <div class="nav-links">
-      <a href="#subjects">2025 Papers & Audio</a>
-      <a href="#deadlines">Deadline Tracker</a>
-      <a href="#reviews">Reviews & Reactions</a>
-    </div>
+    <nav class="nav-links">
+      <a href="#subjects">Subjects & Audio</a>
+      <a href="#deadlines">Study Planner</a>
+      <a href="#reviews">Community Wall</a>
+    </nav>
     <div class="auth-buttons" id="authButtons">
       <button class="btn btn-outline" onclick="openModal('login')">Login</button>
       <button class="btn btn-primary" onclick="openModal('register')">Register</button>
     </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <header class="hero">
-    <h1>Free Grade 12 Past Papers, Voice Notes & Exam Tracker</h1>
-    <p>Helping T.M. Letlhake Secondary School Matric learners stay on top of deadlines and cutting private tutoring costs for families.</p>
-    <div class="hero-actions">
-      <a href="#subjects" class="btn btn-primary">Start Studying</a>
-      <button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">📲 Share on WhatsApp</button>
-    </div>
   </header>
 
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>T.M. Letlhake Secondary School Grade 12 Portal</h1>
+    <p>Free NSC past question papers, marking guidelines, and quick audio revision summaries to help Matric learners succeed.</p>
+    <div class="hero-actions">
+      <a href="#subjects" class="btn btn-primary">📚 Start Studying</a>
+      <a
+        href="https://whatsapp.com!"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp"
+      >
+        📲 Share on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Main Content -->
   <main class="container">
 
-    <!-- 2025 Past Papers & Audio Summaries -->
+    <!-- Subject Library & Audio Player -->
     <section id="subjects" class="card">
-      <h2>📚 Grade 12 Subject Hub (2025 Papers & Voice Notes)</h2>
-      <p class="subtitle">Select a subject to access 2025 question papers, memos, or listen to audio summaries.</p>
+      <h2>Subject Revision Library</h2>
+      <p class="subtitle">Choose your subject to listen to an audio summary and download November 2025 question papers & memos.</p>
 
-      <div class="subject-tabs" id="subjectTabs">
+      <div class="subject-tabs">
         <button class="tab active" onclick="selectSubject('Accounting', this)">Accounting</button>
         <button class="tab" onclick="selectSubject('Business Studies', this)">Business Studies</button>
         <button class="tab" onclick="selectSubject('Economics', this)">Economics</button>
@@ -56,29 +64,30 @@
         <button class="tab" onclick="selectSubject('Tourism', this)">Tourism</button>
       </div>
 
-      <div class="subject-content" id="subjectContent">
+      <div class="subject-content">
         <h3 id="currentSubjectTitle">Accounting (Grade 12 - 2025)</h3>
 
+        <!-- Audio Player Box -->
         <div class="audio-box">
-          <div class="audio-info">🎧 Listen to Audio Revision Summary — <span id="audioSubjectLabel">Accounting</span></div>
-          <audio id="subjectAudio" src="audio/accounting.mp4" controls preload="metadata">
+          <div class="audio-info">🎧 Audio Revision Summary: <span id="audioSubjectLabel">Accounting</span></div>
+          <audio id="subjectAudio" controls preload="metadata">
             Your browser does not support the audio element.
           </audio>
-          <p class="hint">Tip: Use headphones to revise key exam concepts anywhere, even while commuting.</p>
+          <p class="hint" id="audioStatus">Select a subject tab above to load its audio revision & exam guide.</p>
         </div>
 
-        <!-- Dynamic Grid for Paper 1, Paper 2, and Paper 3 -->
+        <!-- Papers & Memos Grid -->
         <div class="resource-grid" id="resourceGrid"></div>
       </div>
     </section>
 
-    <!-- Exam & SBA Deadline Tracker -->
+    <!-- Study Deadline Tracker -->
     <section id="deadlines" class="card">
-      <h2>⏳ Exam & SBA Deadline Tracker</h2>
-      <p class="subtitle">Add upcoming tests, exams, or SBA tasks to track exact days remaining.</p>
+      <h2>📅 Matric Study & Exam Planner</h2>
+      <p class="subtitle">Track your revision goals and upcoming test dates.</p>
 
       <form class="deadline-form" onsubmit="addDeadline(event)">
-        <input type="text" id="taskName" placeholder="e.g. Maths Paper 1 Trial Exam or History SBA" required />
+        <input type="text" id="taskName" placeholder="e.g., Complete Paper 1 Past Paper" required />
         <select id="taskSubject">
           <option value="Accounting">Accounting</option>
           <option value="Business Studies">Business Studies</option>
@@ -96,35 +105,33 @@
           <option value="Tourism">Tourism</option>
         </select>
         <input type="date" id="taskDate" required />
-        <button type="submit" class="btn btn-primary">+ Add Deadline</button>
+        <button type="submit" class="btn btn-primary">+ Add Goal</button>
       </form>
 
       <ul class="deadline-list" id="deadlineList"></ul>
     </section>
 
-    <!-- Community Review & Reaction Wall -->
+    <!-- Reviews & Community Wall -->
     <section id="reviews" class="card">
-      <h2>⭐ Community Reviews & Reactions</h2>
-      <p class="subtitle">Learners, parents, and teachers—rate your experience and share feedback below.</p>
+      <h2>💬 Learner & Parent Feedback Wall</h2>
+      <p class="subtitle">Share how MatricPrep Hub is helping your studies.</p>
 
       <form class="review-form" onsubmit="submitReview(event)">
         <div class="form-row">
-          <input type="text" id="reviewerName" placeholder="Your Name (e.g. Sipho M. - Grade 12)" required />
+          <input type="text" id="reviewerName" placeholder="Your Name" required />
           <select id="reviewerRole">
             <option value="Grade 12 Learner">Grade 12 Learner</option>
             <option value="Parent / Guardian">Parent / Guardian</option>
-            <option value="Teacher / Educator">Teacher / Educator</option>
+            <option value="Teacher">Teacher</option>
           </select>
           <select id="reviewerRating">
             <option value="5">★★★★★ (5/5)</option>
             <option value="4">★★★★☆ (4/5)</option>
             <option value="3">★★★☆☆ (3/5)</option>
-            <option value="2">★★☆☆☆ (2/5)</option>
-            <option value="1">★☆☆☆☆ (1/5)</option>
           </select>
         </div>
-        <textarea id="reviewerComment" rows="3" placeholder="How has MatricPrep Hub helped your exam preparation?" required></textarea>
-        <button type="submit" class="btn btn-primary">Post Review</button>
+        <textarea id="reviewerComment" rows="3" placeholder="Write your feedback here..." required></textarea>
+        <button type="submit" class="btn btn-primary">Post Feedback</button>
       </form>
 
       <div class="reviews-wall" id="reviewsWall"></div>
@@ -132,23 +139,30 @@
 
   </main>
 
-  <!-- Login / Register Modal -->
+  <!-- Auth Modal -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <span class="close-btn" onclick="closeModal()">&times;</span>
-      <h3 id="modalTitle">Learner Login</h3>
+      <h3 id="modalTitle">Learner Registration</h3>
       <form onsubmit="handleAuth(event)">
         <label for="userNameInput">Full Name</label>
-        <input type="text" id="userNameInput" placeholder="Enter your name" required />
-        <label for="userEmailInput">Email or Student ID</label>
-        <input type="text" id="userEmailInput" placeholder="learner@school.co.za" required />
-        <button type="submit" class="btn btn-primary full-width">Continue to Dashboard</button>
+        <input type="text" id="userNameInput" placeholder="e.g., Aphiwe Mokoena" required />
+
+        <div id="registerExtraFields">
+          <label for="userCellInput">Cell Number</label>
+          <input type="tel" id="userCellInput" placeholder="e.g., 071 234 5601" required />
+
+          <label for="userEmailInput">Email Address</label>
+          <input type="email" id="userEmailInput" placeholder="e.g., aphiwe.mokoena@gmail.com" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">Continue</button>
       </form>
     </div>
   </div>
 
   <footer>
-    <p>MatricPrep Hub • Built for T.M. Letlhake Secondary School Grade 12 Learners • Developed by Thabisa Keswa</p>
+    <p>&copy; 2026 MatricPrep Hub • Built for T.M. Letlhake Secondary School Learners</p>
   </footer>
 
   <script src="script.js"></script>
